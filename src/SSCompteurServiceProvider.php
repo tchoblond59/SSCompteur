@@ -2,7 +2,6 @@
 
 namespace Tchoblond59\SSCompteur;
 
-use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 
 class SSCompteurServiceProvider extends ServiceProvider
@@ -16,7 +15,6 @@ class SSCompteurServiceProvider extends ServiceProvider
     {
         $this->loadRoutesFrom(__DIR__.'/routes.php');
         $this->loadMigrationsFrom(__DIR__.'/migrations');
-        Event::listen('App\Events\MSMessageEvent', '\Tchoblond59\SSCompteur\EventListener\SSCompteurEventListener');
     }
 
     /**

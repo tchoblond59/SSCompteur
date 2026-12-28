@@ -22,7 +22,7 @@ class SSCompteurEventListener
 
         $sensor = Sensor::where('node_address', $event->node_address)
             ->where('sensor_address', $event->sensor_adress)
-            ->whereIn('classname', [SSCompteurPlugin::TYPE, SSCompteur::class, '\\'.SSCompteur::class])->first();
+            ->where('device_type', SSCompteurPlugin::TYPE)->first();
         if (! $sensor) {
             return;
         }

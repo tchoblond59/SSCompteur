@@ -8,7 +8,7 @@ class PluginTest extends TestCase
 {
     public function testMeterIsProjectedByTheHostDashboard(): void
     {
-        $widget = $this->widget($this->sensor(SSCompteur::class));
+        $widget = $this->widget($this->sensor(\Tchoblond59\SSCompteur\SSCompteurPlugin::TYPE));
         $this->withoutVite()->get('/dashboard/show/'.$widget->dashboard_id)
             ->assertOk()->assertViewHas('page', fn ($page) =>
                 $page['props']['widgets'][0]['kind'] === 'meter'
@@ -37,8 +37,8 @@ class PluginTest extends TestCase
 
     public function testStatisticsSeparateMetersAndYears(): void
     {
-        $sensor = $this->sensor(SSCompteur::class);
-        $other = $this->sensor(SSCompteur::class, 2);
+        $sensor = $this->sensor(\Tchoblond59\SSCompteur\SSCompteurPlugin::TYPE);
+        $other = $this->sensor(\Tchoblond59\SSCompteur\SSCompteurPlugin::TYPE, 2);
         foreach ([[$sensor, '2025-01-01', 2], [$sensor, '2026-01-01', 4], [$other, '2026-01-01', 90]] as [$meter, $date, $value]) {
             \Illuminate\Support\Facades\DB::table('sscompteur_history')->insert([
                 'sensor_id' => $meter->id, 'created_at' => $date, 'kwh' => $value, 'prix' => $value / 2,

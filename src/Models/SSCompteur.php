@@ -13,8 +13,4 @@ use App\Sensor;
 class SSCompteur extends Sensor
 {
 
-    public function onDelete()
-    {
-
-    }
 }

@@ -2,14 +2,14 @@
 
 namespace Tchoblond59\SSCompteur;
 
-use App\Devices\LoadsDashboardReadings;
+use LaraHome\Contracts\Devices\BatchStateProvider;
 use App\Sensor;
 use Illuminate\Support\Collection;
 use LaraHome\Contracts\Data\DeviceState;
 use LaraHome\Contracts\Devices\HasState;
 use Tchoblond59\SSCompteur\Models\SSCompteurHistory;
 
-final readonly class EnergyMeter implements HasState, LoadsDashboardReadings
+final readonly class EnergyMeter implements HasState, BatchStateProvider
 {
     public function __construct(private Sensor $sensor, private ?Collection $readings = null) {}
 
@@ -18,14 +18,14 @@ final readonly class EnergyMeter implements HasState, LoadsDashboardReadings
         return (string) $this->sensor->id;
     }
 
-    public static function readings(Collection $sensorIds): Collection
+    public static function readings(array $sensorIds): iterable
     {
         return SSCompteurHistory::monthlyTotals($sensorIds);
     }
 
     public function state(): DeviceState
     {
-        $rows = $this->readings ?? self::readings(collect([$this->sensor->id]));
+        $rows = $this->readings ?? self::readings([$this->sensor->id]);
         $total = $rows->get($this->sensor->id);
 
         return new DeviceState($this->id(), [

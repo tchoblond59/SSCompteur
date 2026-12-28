@@ -17,7 +17,7 @@ final class MeterController extends Controller
         $widget = Widget::with(['sensor', 'dashboard'])->findOrFail($id);
         $this->authorize('show', $widget->dashboard);
         abort_unless(Plugin::isEnabled(SSCompteurPlugin::ID), 403);
-        $name = $widget->sensor->classname;
+        $name = $widget->sensor->device_type;
         abort_unless($devices->supports($name) && $devices->type($name) === SSCompteurPlugin::TYPE, 404);
 
         return Inertia::render('DeviceSettings', [

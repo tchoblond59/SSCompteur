@@ -4,7 +4,7 @@ Le widget d’énergie de LaraHome affiche la consommation du mois en kWh. La ro
 
 ## Configurer les relevés
 
-Installer le paquet avec un hôte LaraHome sous Laravel 13 et [larahome/contracts ^0.1](https://github.com/tchoblond59/LaraHome-Contracts/tree/v0.1.0). Appliquer les migrations puis lancer `php artisan larahome:plugins:discover`. Activer **SSCompteur** dans **Plugins**. Associer le nœud et l’enfant MySensors du compteur, puis ajouter sa carte au tableau. Les capteurs existants conservent leurs identifiants.
+Installer le paquet avec un hôte LaraHome sous Laravel 13 et [larahome/contracts ^0.2](https://github.com/tchoblond59/LaraHome-Contracts/tree/v0.2.0). Appliquer les migrations puis lancer `php artisan larahome:plugins:discover`. Activer **SSCompteur** dans **Plugins**. Associer le nœud et l’enfant MySensors du compteur, puis ajouter sa carte au tableau. Les capteurs existants conservent leurs identifiants.
 
 Le plugin additionne les quantités reçues. **Chaque trame doit représenter une consommation supplémentaire en kWh.** Si l’appareil publie un index cumulatif, convertir cet index en incréments en amont pour éviter un double comptage. Le plugin ne déduplique pas les répétitions MQTT.
 
@@ -17,6 +17,11 @@ Ces paramètres sont communs aux compteurs de l’instance. Après modification,
 
 ## Développement
 
-[SSCompteurPlugin](src/SSCompteurPlugin.php) déclare le type `tchoblond59/sscompteur:meter`, le composant `energy` et l’ancien modèle comme alias. [EnergyMeter](src/EnergyMeter.php) retourne `kwh` et `cost`. Le dashboard additionne les lignes de `sscompteur_history` dans une seule requête groupée. La dernière valeur de `sensor_states` ne représente pas ce total. L’URL historique `/widget/SSCompteur/{id}` reçoit l’identifiant du widget.
+[SSCompteurPlugin](src/SSCompteurPlugin.php) déclare le type `tchoblond59/sscompteur:meter`, le composant `energy`. [EnergyMeter](src/EnergyMeter.php) retourne `kwh` et `cost`. Le dashboard additionne les lignes de `sscompteur_history` dans une seule requête groupée. La dernière valeur de `sensor_states` ne représente pas ce total. L’URL historique `/widget/SSCompteur/{id}` reçoit l’identifiant du widget.
 
 Depuis le dépôt du plugin, exécuter `bash tools/test` après installation des dépendances de LaraHome et construction de son image Docker PHP 8.5. Le script utilise SQLite en mémoire. La variable `LARAHOME_PATH` permet de préciser un autre dossier hôte.
+
+
+## Version 1.1
+
+Installer depuis le verrou Composer de [LaraHome](https://github.com/tchoblond59/LaraHome) avec Laravel 13 et `larahome/contracts ^0.2`. Sauvegarder la base avant la migration. Pour tester ce dépôt, définir `LARAHOME_PATH` vers la racine de l’hôte installé et lancer `php "$LARAHOME_PATH/vendor/bin/phpunit" -c phpunit.xml` avec PHP 8.5. Le bootstrap donne priorité aux classes de ce dépôt.

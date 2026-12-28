@@ -4,11 +4,11 @@ namespace Tchoblond59\SSCompteur;
 
 use LaraHome\Contracts\Data\PluginDefinition;
 use LaraHome\Contracts\Data\WidgetDefinition;
-use LaraHome\Contracts\Plugins\HasDeviceAliases;
+use LaraHome\Contracts\Plugins\ProvidesSettings;
+use LaraHome\Contracts\Plugins\ProvidesMessageHandlers;
 use LaraHome\Contracts\Widgets\ProvidesWidgets;
-use Tchoblond59\SSCompteur\Models\SSCompteur;
 
-final class SSCompteurPlugin implements ProvidesWidgets, HasDeviceAliases
+final class SSCompteurPlugin implements ProvidesWidgets, ProvidesSettings, ProvidesMessageHandlers
 {
     public const ID = 'tchoblond59/sscompteur';
     public const TYPE = self::ID.':meter';
@@ -23,13 +23,18 @@ final class SSCompteurPlugin implements ProvidesWidgets, HasDeviceAliases
         return ['meter' => EnergyMeter::class];
     }
 
-    public function deviceAliases(): array
-    {
-        return [SSCompteur::class => 'meter'];
-    }
-
     public function widgets(): array
     {
         return [new WidgetDefinition('meter', 'Énergie du mois', 'energy')];
+    }
+
+    public function settingsRoutes(): array
+    {
+        return ['meter' => 'settings.'.self::TYPE];
+    }
+
+    public function messageHandlers(): array
+    {
+        return [EventListener\SSCompteurEventListener::class];
     }
 }
