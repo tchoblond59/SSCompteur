@@ -20,7 +20,7 @@ final class MeterController extends Controller
         $name = $widget->sensor->device_type;
         abort_unless($devices->supports($name) && $devices->type($name) === SSCompteurPlugin::TYPE, 404);
 
-        return Inertia::render('DeviceSettings', [
+        return Inertia::render('tchoblond59/sscompteur::Settings', [
             'kind' => 'meter',
             'widget' => $widget->only('id', 'sensor_id', 'name', 'dashboard_id'),
             'history' => SSCompteurHistory::consoByMonth($widget->sensor_id),

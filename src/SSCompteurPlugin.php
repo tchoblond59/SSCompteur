@@ -25,7 +25,7 @@ final class SSCompteurPlugin implements ProvidesWidgets, ProvidesSettings, Provi
 
     public function widgets(): array
     {
-        return [new WidgetDefinition('meter', 'Énergie du mois', 'energy')];
+        return [new WidgetDefinition('meter', 'Énergie du mois', 'energy', stateKey: 'kwh')];
     }
 
     public function settingsRoutes(): array
