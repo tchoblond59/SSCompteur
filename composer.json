@@ -13,13 +13,17 @@
         }
     },
     "require": {
-
+        "php": "^8.0.2",
+        "illuminate/support": "^9.0 || ^10.0 || ^11.0 || ^12.0 || ^13.0"
     },
     "extra": {
-	"laravel": {
-	    "providers": [
-		"Tchoblond59\\SSCompteur\\SSCompteurServiceProvider"
-	    ]
-	}
+        "laravel": {
+            "providers": [
+                "Tchoblond59\\SSCompteur\\SSCompteurServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "bash tools/test"
     }
 }
