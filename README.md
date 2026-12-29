@@ -4,7 +4,7 @@ Le widget d’énergie de LaraHome affiche la consommation du mois en kWh. La ro
 
 ## Configurer les relevés
 
-Installer le paquet avec un hôte LaraHome sous Laravel 13 et [larahome/contracts ^0.3](https://github.com/tchoblond59/LaraHome-Contracts/tree/v0.3.0). Appliquer les migrations puis lancer `php artisan larahome:plugins:discover`. Activer **SSCompteur** dans **Plugins**. Associer le nœud et l’enfant MySensors du compteur, puis ajouter sa carte au tableau. Les capteurs existants conservent leurs identifiants.
+Installer le paquet avec un hôte LaraHome sous Laravel 13 et [larahome/contracts ^0.4](https://github.com/tchoblond59/LaraHome-Contracts/tree/v0.4.0). Appliquer les migrations puis lancer `php artisan larahome:plugins:discover`. Activer **SSCompteur** dans **Plugins**. Associer le nœud et l’enfant MySensors du compteur, puis ajouter sa carte au tableau. Les capteurs existants conservent leurs identifiants.
 
 Le plugin additionne les quantités reçues. **Chaque trame doit représenter une consommation supplémentaire en kWh.** Si l’appareil publie un index cumulatif, convertir cet index en incréments en amont pour éviter un double comptage. Le plugin ne déduplique pas les répétitions MQTT.
 
@@ -24,10 +24,14 @@ Depuis le dépôt du plugin, exécuter `bash tools/test` après installation des
 
 ## Version 2.0
 
-Installer depuis le verrou Composer de [LaraHome](https://github.com/tchoblond59/LaraHome) avec Laravel 13 et `larahome/contracts ^0.3`. Sauvegarder la base avant la migration. Pour tester ce dépôt, définir `LARAHOME_PATH` vers la racine de l’hôte installé et lancer `php "$LARAHOME_PATH/vendor/bin/phpunit" -c phpunit.xml` avec PHP 8.5. Le bootstrap donne priorité aux classes de ce dépôt.
+Installer depuis le verrou Composer de [LaraHome](https://github.com/tchoblond59/LaraHome) avec Laravel 13 et `larahome/contracts ^0.4`. Sauvegarder la base avant la migration. Pour tester ce dépôt, définir `LARAHOME_PATH` vers la racine de l’hôte installé et lancer `php "$LARAHOME_PATH/vendor/bin/phpunit" -c phpunit.xml` avec PHP 8.5. Le bootstrap donne priorité aux classes de ce dépôt.
 
 ## Interface Vue 3 et Inertia
 
 Le [point d’entrée](resources/js/index.ts) exporte le [widget](resources/js/Widgets/) et la [page de réglages](resources/js/Pages/Settings.vue). Le contrôleur demande `tchoblond59/sscompteur::Settings`. L’hôte fournit Vue, Inertia, le SDK et la connexion temps réel.
 
 Après installation ou mise à jour dans LaraHome, lancer `npm ci` et `npm run build` à la racine de l’hôte. Vérifier la page et les commandes en aperçu avant d’activer le matériel. Voir le [guide des plugins](https://github.com/tchoblond59/LaraHome/blob/master/docs/plugins.md) pour le développement local et les tests.
+
+## Descriptions dans Messages
+
+Le contrat facultatif `ProvidesMessageDescriptions` interprète les trames SET du capteur associé pour les données suivantes — énergie en kWh (type configuré par SSCOMPTEUR_TYPE). Les valeurs brutes restent disponibles dans l’historique et en direct. La description ne déclenche aucune action.

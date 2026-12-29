@@ -55,4 +55,14 @@ class PluginTest extends TestCase
     {
         $this->get('/widget/SSCompteur/1')->assertRedirect('/login');
     }
+
+    public function testFrameDescriptionRequiresASetMessage(): void
+    {
+        $plugin = new \Tchoblond59\SSCompteur\SSCompteurPlugin();
+        $frame = fn (int $command) => new \LaraHome\Contracts\Messages\MessageFrame(
+            1, 2, $command, 18, 0, '0', $plugin::TYPE
+        );
+        self::assertSame('Énergie de 0 kWh', $plugin->describeMessage($frame(1))?->title);
+        self::assertNull($plugin->describeMessage($frame(2)));
+    }
 }
